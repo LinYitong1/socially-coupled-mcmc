@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the accompanying manuscript and this code release."
+title: "Social Metropolis-Hastings fluency model (Models 1-5) with approximate Bayesian computation"
+version: 2.0.0
+date-released: 2026-05-19
+
+# ---------------------------------------------------------------------------
+# ANONYMISED FOR DOUBLE-BLIND PEER REVIEW
+# Author names, affiliations, contact details and the repository URL are
+# intentionally omitted from this public release. No placeholder identities,
+# invented names or fake URLs are published. Restore the author list from the
+# accepted manuscript before citing this release publicly.
+# ---------------------------------------------------------------------------
+authors:
+  - name: "Anonymous (author details withheld for peer review)"
+
+license: MIT
+keywords:
+  - semantic fluency
+  - Metropolis-Hastings
+  - approximate Bayesian computation
+  - ABC random forests
+  - dyadic social retrieval
+  - computational modelling
+
+# ---------------------------------------------------------------------------
+# TODO - author confirmation required after acceptance / before public citation
+#   * authors: replace the anonymous entity above with the published author
+#     list (family-names, given-names, affiliation, ORCID where available).
+#   * contact: add the corresponding author once the review is complete.
+#   * repository-code: set to the permanent public repository URL / DOI.
+#   * preferred-citation: add the article title, journal, volume, pages and DOI.
+#   * version and date-released: confirm the values for this code release.
+# ---------------------------------------------------------------------------

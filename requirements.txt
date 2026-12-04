@@ -1,0 +1,18 @@
+# Python dependencies for the Metropolis-Hastings simulator
+# Python >= 3.10 required (tested on 3.11.12).
+# The R analyses in 03_Model_Compare/ and 04_Posterior_check/ do not require
+# Python; these dependencies are needed only for inspecting or re-running the
+# simulator in 00_Model_code/.
+
+numpy>=1.24
+torch>=2.0
+sentence-transformers>=2.2
+scikit-learn>=1.2
+
+# ---------------------------------------------------------------------------
+# Tested versions (last verified 2026-05-19, Python 3.11.12, macOS arm64):
+#   numpy==1.26.4
+#   torch==2.7.1
+#   sentence-transformers==4.1.0
+#   scikit-learn==1.6.1
+# ---------------------------------------------------------------------------

@@ -1,0 +1,66 @@
+# ---------------------------------------------------------------------------
+# OS / editor / scratch
+# ---------------------------------------------------------------------------
+.DS_Store
+**/.DS_Store
+__MACOSX/
+Thumbs.db
+desktop.ini
+*.swp
+*~
+.idea/
+.vscode/
+.workbuddy/
+.ipynb_checkpoints/
+
+# Python caches / virtual environments
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# R scratch
+.Rhistory
+.RData
+.Rproj.user/
+
+# ---------------------------------------------------------------------------
+# Derived third-party probe assets ARE distributed with this repository.
+# They are required for Path B (full independent re-simulation) and are loaded
+# read-only via 00_Model_code/00_embedding_cache_io.py. Do not ignore them.
+# Redistribution terms for these Gemma-2 / MiniLM-derived files still need
+# author confirmation; see 01_probe_assets/README.md.
+# ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# Generated outputs -- recreated by `bash run_all.sh` (Path A) or by the
+# optional Python re-simulation (Path B). Never committed.
+# ---------------------------------------------------------------------------
+03_Model_Compare/abcrf_model_compare/abcrf_training_balanced_n1720.csv
+03_Model_Compare/abcrf_model_compare/abcrf_vote_weights.csv
+03_Model_Compare/abcrf_model_compare/abcrf_human_classification.csv
+03_Model_Compare/abcrf_model_compare/abcrf_fit_summary.txt
+03_Model_Compare/abcrf_model_compare/figures/
+04_Posterior_check/abc_ppc/figures/
+04_Posterior_check/model5_posterior_predictive_fit.csv
+04_Posterior_check/model5_posterior_predictive_run.log
+04_Posterior_check/ppc_partial/
+04_Posterior_check/ppc_raw_events/
+results_simulation_*/
+**/*_pair_details/
+reproduce.log
+sessionInfo.txt
+r_package_versions.csv
+
+# ---------------------------------------------------------------------------
+# Tracked in this release (do NOT ignore):
+#   00_Model_code/**, 01_probe_assets/** (4 cache files + README)
+#   02_simulated_data/*.csv                (frozen prior / reference tables)
+#   03_Model_Compare/*.R
+#   04_Posterior_check/*.R, *.py
+#   04_Posterior_check/model5_accepted_posterior_draws.csv
+#   04_Posterior_check/model5_posterior_predictive_simulations.csv
+#   04_Posterior_check/model5_posterior_predictive_summary.csv
+#   run_all.sh, README.md, LICENSE, CITATION.cff, requirements.txt
+# ---------------------------------------------------------------------------

@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "probe_json": "01_probe_assets/probe_summary.json",
+  "probe_fingerprint": "12428429|e439c0a0003421dcc29f5a9006018d029fb712326bb4daad505bb62113b0eacc",
+  "category_file": "01_probe_assets/category_map.json",
+  "category_fingerprint": "540960|fa5f915f109d3525757b5e3e794c4c7670113685743de0f1fc6458576f1ccb45",
+  "max_candidates": 5000,
+  "model_name": "all-MiniLM-L6-v2",
+  "embed_batch": 128,
+  "normalize_embeddings": true,
+  "candidate_source": "google/gemma-2-2b-it next-token logits (aggregated, deduplicated, lower-cased)",
+  "n_tokens": 5000,
+  "embed_dim": 384
+}
