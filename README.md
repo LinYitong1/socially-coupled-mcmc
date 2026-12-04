@@ -1,42 +1,33 @@
 # Socially Coupled MCMC
 
-Code and simulation data for a socially coupled MCMC model of cognitive entanglement and collaborative memory retrieval.
+Code and simulation data for modelling cognitive entanglement and collaborative memory retrieval using socially coupled MCMC.
 
-## Reproducing the results
+## Overview
 
-From the repository root, run:
+- Model comparison (Models 1–5) using ABC-RF.
+- Parameter estimation for Model 5 using rejection ABC.
+- Posterior predictive checks using independent simulations from accepted posterior draws.
+
+## Quick start
+
+Run the following commands from the repository root:
 
 ```bash
+Rscript install_r_packages.R
 bash run_all.sh
 ```
 
-This reproduces the ABC-RF model comparison, rejection ABC parameter estimates, posterior predictive checks, and figures using the supplied simulation data. No additional simulations are required.
+The supplied simulation data allow the reported analyses and figures to be reproduced without additional simulations.
 
-## Repository structure
+## Repository layout
 
-| Directory | Contents |
-|---|---|
-| `00_Model_code/` | Model implementation and simulation scripts |
-| `01_probe_assets/` | Precomputed embeddings and vocabulary data |
-| `02_simulated_data/` | Prior samples and ABC reference tables |
-| `03_Model_Compare/` | ABC-RF model comparison |
-| `04_Posterior_check/` | Parameter estimation and posterior predictive checks |
-
-## Posterior predictive simulations
-
-Each of the 150 accepted Model 5 posterior parameter draws was independently re-simulated using new random seeds, with 29 pairs per condition across five conditions (21,750 simulated pairs in total).
-
-To regenerate these simulations:
-
-```bash
-PPC_EXPORT_ONLY=1 Rscript 04_Posterior_check/Model5_rejection_abc.R
-
-OMP_NUM_THREADS=1 python3 04_Posterior_check/run_model5_posterior_predictive.py --workers 3
-
-Rscript 04_Posterior_check/Model5_rejection_abc.R
+```text
+00_Model_code/       Model implementation and simulation scripts
+01_probe_assets/     Vocabulary, categories and semantic embeddings
+02_simulated_data/   ABC reference tables
+03_Model_Compare/    Model comparison
+04_Posterior_check/  Parameter inference and posterior predictive checks
 ```
-
-Precomputed embeddings are provided. No language model download or re-encoding is required.
 
 ## Requirements
 
@@ -44,12 +35,12 @@ Precomputed embeddings are provided. No language model download or re-encoding i
 - Python ≥ 3.10 (only required for re-simulation)
 - Python dependencies are listed in `requirements.txt`.
 
-## Reproducibility
+## Data availability
 
-The reported analyses can be reproduced using the supplied reference tables and posterior predictive data. The historical ABC reference tables are provided as frozen simulation outputs; their exact original generation cannot be reproduced from the available scripts alone.
+The simulation data and posterior predictive results are included in this repository. The original ABC reference tables are provided as frozen simulation outputs.
 
-Participant-level experimental data are not included in this repository. The observed condition-level summary statistics used for model fitting are provided in the analysis scripts.
+Participant-level experimental data will be made publicly available upon publication.
 
 ## Licence
 
-The source code is released under the MIT License.
+MIT License (`LICENSE`).
