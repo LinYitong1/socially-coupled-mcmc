@@ -1,20 +1,5 @@
 #!/usr/bin/env Rscript
 # Nested Models M1-M5: moderate-prior batch simulation driver (five conditions).
-# Engine: 00_Model_code/02_simulate_nested_m1_m5.py
-#
-# STATUS (verified against the files shipped in this repository):
-#   * sample_prior_5models_wide(500, 20260530) reproduces every value of
-#     02_simulated_data/Model_1_5_prior.csv (2,500 rows, column names and
-#     model labels identical; max numeric difference 5e-14 from CSV writing).
-#   * This driver writes its output under results_simulation_nested_m1_m5/.
-#     It does NOT write to 02_simulated_data/. The frozen reference table
-#     Model_1_5_abcrf_ref.csv (2,127 rows, 41 columns) is a filtered,
-#     column-reduced version of the 2,500-row simulation output. The
-#     filtering rule and the column-reduction step are NOT defined in any
-#     file in this repository, so this driver cannot by itself rebuild the
-#     frozen reference table. See README.md ("Simulation drivers").
-#   * Requires the optional Python dependencies in requirements.txt; not
-#     executed by run_all.sh and not run in CI.
 
 suppressPackageStartupMessages({
   library(dplyr)
