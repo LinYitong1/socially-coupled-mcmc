@@ -1,25 +1,5 @@
 #!/usr/bin/env Rscript
 # Model 5: narrow probe-informed prior + five-condition batch simulation driver.
-# Engine: 00_Model_code/03_simulate_model5_five_conditions.py
-#
-# STATUS (verified against the files shipped in this repository):
-#   * The prior ranges, joint constraints, n_model5=3000, pairs_per_group=29,
-#     latency_cap=1000, n_turns=100 and burn_in=20 match the frozen table
-#     02_simulated_data/Model_5_abc_ref.csv (3,000 rows, 62 columns).
-#   * This driver does NOT reproduce that frozen table. The frozen table uses
-#     non-deterministic seeds (random integers, e.g. 42062909) while this
-#     driver uses seed = 20260530 + global_sim_id * 10000; the parameter
-#     values differ row by row. The frozen table also carries a
-#     weight_leader_follow column that this driver does not generate (the
-#     simulator exposes it only as a legacy, unused CLI slot).
-#     The seed generation and that column are not defined in any file in
-#     this repository. Per the repository's reproducibility policy the
-#     frozen table is kept unchanged and this difference is reported, not
-#     forced into alignment.
-#   * This driver writes its output under results_simulation_model5/.
-#     It does NOT write to 02_simulated_data/.
-#   * Requires the optional Python dependencies in requirements.txt; not
-#     executed by run_all.sh and not run in CI.
 
 suppressPackageStartupMessages({
   library(dplyr)
