@@ -1,17 +1,5 @@
 #!/usr/bin/env Rscript
 # Model 5: rejection ABC + independent posterior predictive checks (PPC).
-# Inputs:
-#   02_simulated_data/Model_5_abc_ref.csv                     (3,000 frozen prior simulations)
-#   04_Posterior_check/model5_posterior_predictive_summary.csv (150 re-simulated draws)
-# Outputs (04_Posterior_check/):
-#   model5_accepted_posterior_draws.csv   (150 accepted draws from fit$unadj.values)
-#   model5_posterior_predictive_fit.csv   (10 statistics, observed vs predictive)
-#   abc_ppc/figures/                     (journal figures)
-#
-# The ABC parameter inference, the tolerance and the posterior parameter
-# estimates are unchanged.  PPC statistics now come from independent
-# re-simulations of each accepted draw (run_model5_posterior_predictive.py),
-# never from the reference-table statistics of the accepted rows.
 
 suppressPackageStartupMessages({
   library(readr)
