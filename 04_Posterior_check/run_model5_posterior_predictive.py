@@ -1,51 +1,5 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Model 5 independent posterior predictive simulations (PPC).
-
-This is the *independent re-simulation* stage described in the paper:
-
-    "Each accepted draw from the Model 5 rejection ABC was re-simulated to
-     produce a posterior predictive distribution over each of the 10
-     condition-level summary statistics."
-
-It takes the 150 accepted posterior parameter draws exported from the
-``abc()`` fit in ``Model5_rejection_abc.R`` (``fit$unadj.values`` + the
-original simulation IDs) and runs a *new*, independent simulation of all
-five Experiment-2 conditions for each draw.  The 16 model parameters are
-never re-drawn and never adjusted; only the random seeds are new.
-
-Engine reuse (no model mechanism is modified):
-  * ``00_Model_code/01_social_mh_base.py``  -> ``SocialMHSampler``
-  * ``00_Model_code/03_simulate_model5_five_conditions.py``
-        -> ``_SharedExperimentContext``, ``_dyad_settings``,
-           ``_run_dyad_inprocess``, ``_collect_pair_group_runs_inprocess``,
-           ``GROUP_ORDER``, ``_set_seeds``
-  * ``00_Model_code/00_embedding_cache_io.py``
-        -> ``load_embedding_cache`` / ``validate_meta``
-
-The precomputed embeddings in ``01_probe_assets/probe_embeddings_5k.npz``
-(+ ``.meta.json``) are loaded ONCE in the parent process and shared by every
-simulation.  No ``SentenceTransformer`` is instantiated, no animal name is
-re-encoded and no language model is downloaded.  Before the run the cache
-metadata is validated against ``probe_summary.json`` and
-``category_map.json``; the cache files themselves are only read, never
-written.
-
-Summary statistics are a faithful port of the project's
-``00_Model_code/pair_summary_lib.R`` (``summarize_pair_detail``, latency_cap
-= 1000) and ``run_simulation_model5_narrow_prior.R``
-(``flatten_payload_v2``).  ``--raw-events-out`` can dump raw pair events for
-R cross-validation of that port.
-
-Usage (from the repository root):
-
-    python3 04_Posterior_check/run_model5_posterior_predictive.py
-
-Outputs (all under 04_Posterior_check/):
-    model5_posterior_predictive_simulations.csv   21,750 rows (150*5*29)
-    model5_posterior_predictive_summary.csv      150 rows (10 stats / draw)
-    ppc_partial/                                per-draw checkpoints
-"""
 
 from __future__ import annotations
 
