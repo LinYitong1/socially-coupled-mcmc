@@ -1,16 +1,4 @@
 #!/usr/bin/env Rscript
-# Verify that the independent Python PPC simulator computes the ten
-# condition-level summary statistics exactly as the project's R helpers do.
-#
-# It reads raw pair-level event JSON produced by
-#   python3 04_Posterior_check/run_model5_posterior_predictive.py --raw-events-draws N
-# and recomputes the statistics with 00_Model_code/pair_summary_lib.R, the same
-# helper used by the batch simulation drivers.  It then compares those values
-# with model5_posterior_predictive_summary.csv.
-#
-# Usage:
-#   Rscript 04_Posterior_check/verify_ppc_summary_with_r.R
-#   Rscript 04_Posterior_check/verify_ppc_summary_with_r.R 2   # draw_id 2
 
 suppressPackageStartupMessages({
   library(readr)
